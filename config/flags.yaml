@@ -1,0 +1,60 @@
+rules:
+  - id: cash_down_debt_up
+    name: Falling cash + rising debt
+    severity: high
+    condition: cash_down_debt_up
+    params: {cash_change_pct_below: -20, debt_change_pct_above: 10}
+    message: "Cash changed {cash_change:.1f}% while debt changed {debt_change:.1f}%."
+    explanation: Falling liquidity alongside rising borrowing can signal funding pressure.
+  - id: cfo_not_positive
+    name: Operating cash flow ≤ 0
+    severity: high
+    condition: cfo_not_positive
+    message: "Operating cash flow is {cfo:,.0f} dollars."
+    explanation: Operations are not generating positive cash to fund the business.
+  - id: cfo_below_net_income
+    name: Earnings quality — CFO < net income
+    severity: medium
+    condition: cfo_below_net_income
+    message: "CFO ({cfo:,.0f}) is below net income ({net_income:,.0f}) dollars."
+    explanation: Earnings exceeding operating cash flow can reflect working capital demands or accruals.
+  - id: current_ratio_low
+    name: Current ratio below 1.0
+    severity: high
+    condition: current_ratio_low
+    params: {min: 1.0}
+    message: "Current ratio is {current_ratio:.2f}x."
+    explanation: Current liabilities exceed the current assets available to cover them.
+  - id: current_ratio_drop
+    name: Current ratio down sharply YoY
+    severity: medium
+    condition: current_ratio_drop
+    params: {pct_drop_more_than: 10}
+    message: "Current ratio changed {current_ratio_change:.1f}% YoY."
+    explanation: A sharp liquidity decline leaves less room to meet near-term obligations.
+  - id: debt_to_assets_rise
+    name: Debt-to-assets rising
+    severity: medium
+    condition: debt_to_assets_rise
+    params: {pp_increase_more_than: 5} # placeholder: tune for industry
+    message: "Liabilities/assets increased {debt_to_assets_change:.1f} percentage points."
+    explanation: A rising share of assets financed by liabilities increases financial exposure.
+  - id: gross_margin_drop
+    name: Gross margin falling
+    severity: medium
+    condition: gross_margin_drop
+    params: {pp_drop_more_than: 3} # placeholder: tune for industry
+    message: "Gross margin changed {gross_margin_change:.1f} percentage points."
+    explanation: Margin compression may indicate pricing pressure or rising production costs.
+  - id: expenses_outpace_revenue
+    name: Expenses growing faster than revenue
+    severity: medium
+    condition: expenses_outpace_revenue
+    message: "Operating costs grew {expense_change:.1f}% versus sales growth of {sales_change:.1f}%."
+    explanation: Costs growing faster than sales can erode operating profitability.
+  - id: payout_exceeds_cfo
+    name: Buybacks + dividends exceed operating cash flow
+    severity: high
+    condition: payout_exceeds_cfo
+    message: "Shareholder payouts ({payout:,.0f}) exceed CFO ({cfo:,.0f}) dollars."
+    explanation: Payouts above operating cash generation require cash reserves, borrowing, or other funding.

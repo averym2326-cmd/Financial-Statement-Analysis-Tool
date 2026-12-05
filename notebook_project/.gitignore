@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.cache/
+config/sec_user_agent.txt
+reports/
+.env

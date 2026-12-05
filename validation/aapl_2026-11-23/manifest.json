@@ -1,0 +1,36 @@
+{
+  "recorded_at_utc": "2026-11-23T16:18:33.911417+00:00",
+  "cache_sha256": "e09694ac00676aacdb9d29dc4ba16c457a00d9f48aa85f74ac8075ce97795fee",
+  "source_sha256": {
+    "core/statements.py": "398dabc77ae194ef4f9c49b51750268ec2f8efe6698420507b191e143b409b75",
+    "core/forecast.py": "1055b87175b6efab748ab428d8e68123b98c07c8eaf2bfcf936ab38522c9a557",
+    "data/tag_map.py": "753e367b1c1a9e446b3c576b71a663fa7fb35f3b9cc805f96e471c7cac0cf1e9"
+  },
+  "scoring_target": "First available 10-Q/10-K-derived actual in cached SEC facts; excludes earlier 8-K/earnings announcements",
+  "eligibility": "At least 12 finite quarters, as required by fit_forecast; all cached facts filtered to filed <= origin; predictions made after filing day",
+  "error_sign": "forecast minus actual; positive bias means overprediction",
+  "training_start": "FY2020, matching app",
+  "scored_target_years": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "origin_count": 16,
+  "target_revision_count": 0,
+  "limitations": [
+    "Date-only filed metadata, not SEC acceptance timestamps",
+    "Reconstruction from today's cache is not an archived historical API snapshot",
+    "Reference dataset is a sample, not every original quarterly statement",
+    "Overlapping rolling errors are dependent",
+    "No historical period can be claimed untouched after inspection",
+    "App source and cache are unchanged"
+  ],
+  "audit_artifact_sha256": {
+    "run_audit.py": "5867056aa426e30f7fea573fd795d52a5a72b0dec9ff2a9759a78a8be8d33895",
+    "reference.json": "6f965ec5672cfc73027c7774ddd7249105a37f0b1a8c085b0bf76a8a349f262f",
+    "rolling_predictions.csv": "c130721d3a20d6bb4a43c052d34e9efe59aa3cc3863ccaec78065e876e6d29ae",
+    "prospective_forecasts.csv": "056e876cb187625e1baaefe28cdfd09b0f7f8ad5f86a4fc8da66386ae4003790"
+  },
+  "validation": "58 existing forecast/statement/metric/app tests passed; real-cache headless AAPL session passed for both targets; cutoff and metric self-checks passed"
+}

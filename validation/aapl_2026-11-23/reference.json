@@ -1,0 +1,20 @@
+{
+  "method": "Manually transcribed from the linked financial statements, independently of companyfacts and the application extractor. Dollar amounts below are USD millions; EPS is USD/share. Q4 EPS comes from Apple's earnings releases because annual EPS is not additive.",
+  "annual": [
+    {"year":2023,"source":"https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm","period_start":"2022-09-25","period_end":"2023-09-30","net_sales":383285,"net_income":96995,"cfo":110543,"total_assets":352583,"total_liabilities":290437,"consolidated_equity":62146,"current_debt":9822,"long_term_debt_noncurrent":95281,"commercial_paper":5985,"reported_other_current_assets":14695},
+    {"year":2024,"source":"https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm","period_start":"2023-10-01","period_end":"2024-09-28","net_sales":391035,"net_income":93736,"cfo":118254,"total_assets":364980,"total_liabilities":308030,"consolidated_equity":56950,"current_debt":10912,"long_term_debt_noncurrent":85750,"commercial_paper":9967,"reported_other_current_assets":14287},
+    {"year":2025,"source":"https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm","period_start":"2024-09-29","period_end":"2025-09-27","net_sales":416161,"net_income":112010,"cfo":111482,"total_assets":359241,"total_liabilities":285508,"consolidated_equity":73733,"current_debt":12350,"long_term_debt_noncurrent":78328,"commercial_paper":7979,"reported_other_current_assets":14585},
+    {"year":2026,"source":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm","period_start":"2025-09-28","period_end":"2026-09-26","net_sales":478834,"net_income":132175,"cfo":145097,"total_assets":404548,"total_liabilities":292455,"consolidated_equity":112093,"current_debt":9906,"long_term_debt_noncurrent":68208,"commercial_paper":1997,"reported_other_current_assets":18881}
+  ],
+  "quarters": [
+    {"year":2026,"quarter":1,"source":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm","period_end":"2025-12-27","net_sales":143756,"net_income":42097,"cfo_ytd":53925},
+    {"year":2026,"quarter":2,"source":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm","period_end":"2026-03-28","net_sales":111184,"net_income":29578,"cfo_ytd":82627},
+    {"year":2026,"quarter":3,"source":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm","period_end":"2026-06-27","net_sales":109417,"net_income":29789,"cfo_ytd":116996,"sales_ytd":364357,"income_ytd":101464,"prior_sales_ytd":313695,"prior_income_ytd":84544,"prior_cfo_ytd":81754}
+  ],
+  "q4_eps": [
+    {"year":2023,"value":1.46,"source":"https://www.apple.com/newsroom/2023/11/apple-reports-fourth-quarter-results/"},
+    {"year":2025,"value":1.85,"source":"https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/"},
+    {"year":2026,"value":2.10,"source":"https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"}
+  ],
+  "split_year": {"year":2020,"net_sales":274515,"net_income":57411,"eps_diluted":3.28,"split_factor":4,"source":"https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/aapl-20200926.htm"}
+}

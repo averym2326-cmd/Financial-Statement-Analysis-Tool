@@ -1,0 +1,54 @@
+# Relative changes in percent; ratio delta columns, if used, are percentage points.
+rules:
+  - id: cash_down_debt_up
+    severity: high
+    conditions:
+      - {metric: cash_yoy, condition: lt, threshold: -20}
+      - {metric: total_debt_yoy, condition: gt, threshold: 10}
+    message: Cash fell over 20% while interest-bearing debt rose over 10%.
+  - id: shrinking_equity
+    severity: medium
+    conditions:
+      - {metric: equity_yoy, condition: lt, threshold: 0}
+    message: Equity is shrinking; inspect losses, dividends and repurchases before inferring distress.
+  - id: nonpositive_cfo
+    severity: high
+    conditions:
+      - {metric: cfo, condition: le, threshold: 0}
+    message: Operating cash flow is zero or negative.
+  - id: earnings_quality
+    severity: medium
+    conditions:
+      - {metric: cfo_less_income, condition: lt, threshold: 0}
+    message: CFO is below net income; examine working capital and noncash earnings.
+  - id: current_ratio_low
+    severity: high
+    conditions:
+      - {metric: current_ratio, condition: lt, threshold: 1}
+    message: Current assets are below current liabilities.
+  - id: current_ratio_decline
+    severity: medium
+    conditions:
+      - {metric: current_ratio_yoy, condition: lt, threshold: -10}
+    message: Current ratio fell more than 10% versus the prior comparable period.
+  - id: debt_ratio_increase
+    severity: medium
+    conditions:
+      - {metric: debt_to_assets_yoy, condition: gt, threshold: 10}
+    message: Liabilities-to-assets rose more than 10% relative to the prior comparable ratio.
+  - id: gross_margin_decline
+    severity: medium
+    conditions:
+      - {metric: gross_margin_yoy, condition: lt, threshold: -10}
+    message: Gross margin fell more than 10% relative to the prior comparable margin.
+  - id: expenses_outpace_sales
+    severity: medium
+    conditions:
+      - {metric: expense_growth_gap, condition: gt, threshold: 0}
+      - {metric: operating_expenses, condition: gt, threshold: 0}
+    message: Operating expenses grew faster than revenue.
+  - id: payouts_exceed_cfo
+    severity: medium
+    conditions:
+      - {metric: shareholder_payout_gap, condition: gt, threshold: 0}
+    message: Buybacks plus dividends exceeded CFO; inspect financing and cash reserves to establish the funding source.

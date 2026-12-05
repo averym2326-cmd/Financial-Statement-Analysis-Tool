@@ -1,0 +1,13 @@
+year,item,app_usd,comparator_usd,interpretation,source
+2023,current_debt,9822000000.0,15807000000.0,App is current term debt only; comparator includes commercial paper,https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm
+2023,long_term_debt,105103000000.0,111088000000.0,"App is total term debt; comparator is term debt plus commercial paper, excluding leases",https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm
+2023,other_current_assets,77762000000.0,14695000000.0,App is a broad residual including securities and vendor receivables; comparator is the filing's narrower line,https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm
+2024,current_debt,10912000000.0,20879000000.0,App is current term debt only; comparator includes commercial paper,https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
+2024,long_term_debt,96662000000.0,106629000000.0,"App is total term debt; comparator is term debt plus commercial paper, excluding leases",https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
+2024,other_current_assets,82348000000.0,14287000000.0,App is a broad residual including securities and vendor receivables; comparator is the filing's narrower line,https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
+2025,current_debt,12350000000.0,20329000000.0,App is current term debt only; comparator includes commercial paper,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+2025,long_term_debt,90678000000.0,98657000000.0,"App is total term debt; comparator is term debt plus commercial paper, excluding leases",https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+2025,other_current_assets,66528000000.0,14585000000.0,App is a broad residual including securities and vendor receivables; comparator is the filing's narrower line,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+2026,current_debt,9906000000.0,11903000000.0,App is current term debt only; comparator includes commercial paper,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+2026,long_term_debt,78114000000.0,80111000000.0,"App is total term debt; comparator is term debt plus commercial paper, excluding leases",https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+2026,other_current_assets,79194000000.0,18881000000.0,App is a broad residual including securities and vendor receivables; comparator is the filing's narrower line,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm

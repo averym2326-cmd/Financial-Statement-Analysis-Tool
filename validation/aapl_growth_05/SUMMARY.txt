@@ -1,0 +1,57 @@
+AAPL seasonal growth experiment — weight fixed at 0.5
+
+Formula: same quarter last year + 0.5 × average latest four YoY dollar changes.
+The growth estimate updates as new quarterly inputs arrive. The weight does not.
+
+Initial sales update through FY2026 Q4:
+Growth estimate +$15.66825B per quarter; forecast adjustment +$7.834125B.
+FY2027 sales forecasts (USD billions):
+Q1 151.590125 | Q2 119.018125 | Q3 117.251125 | Q4 122.311125
+
+Initial income update through FY2026 Q4:
+Growth estimate +$5.04125B per quarter; forecast adjustment +$2.520625B.
+FY2027 income forecasts (USD billions):
+Q1 44.617625 | Q2 32.098625 | Q3 32.309625 | Q4 33.231625
+
+Paired filing-date rolling comparison, MAE in USD billions:
+Target       Horizon  N    Weight 0.5  Original OLS  Seasonal baseline
+Sales        1        16     5.691       8.626          7.172
+Sales        2        15     6.009       9.339          7.198
+Sales        3        14     6.869      10.353          7.538
+Sales        4        13     7.566      11.054          8.028
+Net income   1        16     3.397       3.685          3.802
+Net income   2        15     3.429       3.834          3.746
+Net income   3        14     3.746       4.265          3.953
+Net income   4        13     4.012       4.664          4.223
+
+Sales MAE improves 31.55%–35.65% against the original OLS and 5.75%–20.65%
+against the seasonal baseline. Sales RMSE also improves at all four horizons.
+Income MAE improves at every horizon, but income RMSE is worse than the original
+OLS at every horizon. Lower average absolute error does not eliminate large misses.
+
+All methods use the same 58 forecast/actual pairs per target from the original
+audit, spanning 16 forecast origins and 16 distinct FY2023–2026 actual quarters.
+Facts are filtered by filing date before quarterly extraction. Targets are the
+original audit's first 10-Q/10-K actuals, excluding earlier earnings releases.
+Overlapping errors are dependent. This already-inspected history is exploratory;
+these results are not an untouched test and do not establish future accuracy.
+There are no calibrated prediction intervals for the new experiment.
+
+Current forecasts and source hash are recorded with timestamps in manifest.json
+and the target-specific forecast CSVs. Original audit artifacts are retained.
+The local cache/growth_experiment.sqlite ledger retains each observed input
+window, four frozen forecasts and an initial/change summary. Reruns with the
+same inputs do not add an update. New quarters and revisions do.
+
+The app's Forecast tab shows the latest saved summary and CSV download. Updates
+happen when changed filings are loaded; the existing app/SEC cache TTLs apply.
+There is no background polling or automatic weight tuning. Historical annual
+dashboard labels still cover FY2023–FY2026; quarterly model history admits later
+years so future filings can update the forecast.
+
+Reproduce from repository root:
+.venv/bin/python scripts/run_growth_experiment.py
+
+Tests: 143 passed across the root test suite. The new tests cover fixed-weight
+arithmetic, zeros/losses, missing/stale inputs, calendar rollover, future filing
+years, preserved forecast records, revisions, and duplicate-update suppression.

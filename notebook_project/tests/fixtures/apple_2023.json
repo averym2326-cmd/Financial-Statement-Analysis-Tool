@@ -1,0 +1,6 @@
+{
+  "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm",
+  "note": "Hand-transcribed consolidated 10-K totals, USD millions except EPS. Historical validation only; not FY2024-26 company data.",
+  "2022": {"revenue": 394328, "cogs": 223546, "operating_expenses": 51345, "operating_income": 119437, "pretax_income": 119103, "income_tax": 19300, "net_income": 99803, "current_assets": 135405, "current_liabilities": 153982, "total_assets": 352755, "total_liabilities": 302083, "equity": 50672, "cfo": 122151, "cfi": -22354, "cff": -110749, "capex": 10708, "eps": 6.11},
+  "2023": {"revenue": 383285, "cogs": 214137, "operating_expenses": 54847, "operating_income": 114301, "pretax_income": 113736, "income_tax": 16741, "net_income": 96995, "current_assets": 143566, "current_liabilities": 145308, "total_assets": 352583, "total_liabilities": 290437, "equity": 62146, "cfo": 110543, "cfi": 3705, "cff": -108488, "capex": 10959, "eps": 6.13}
+}

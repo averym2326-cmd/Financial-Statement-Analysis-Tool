@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-11-23T18:37:54.262143+00:00",
+  "model_version": "seasonal_growth_0.5_v1",
+  "growth_weight": 0.5,
+  "source_sha256": "e09694ac00676aacdb9d29dc4ba16c457a00d9f48aa85f74ac8075ce97795fee",
+  "comparison_source": "validation/aapl_2026-11-23",
+  "n_pairs_per_target": 58,
+  "target": "First 10-Q/10-K actuals frozen in original audit; earlier releases excluded",
+  "evaluation": "All inputs filtered by filed date before extraction; identical audited pairs for all methods",
+  "limitations": [
+    "Exploratory evaluation on previously inspected history, not an untouched test",
+    "No calibrated intervals for the growth experiment",
+    "Weight remains 0.5; no automatic tuning"
+  ],
+  "implementation_sha256": {
+    "core/forecast.py": "87f23d107d3c434eecb16c685874c9ccb860fa2bb7b99d15c5c1e7942bd5ecee",
+    "core/statements.py": "275319a49b3349c139a8ec3dca77b1af8face55d489620ad07f57c51347e446e",
+    "core/analysis.py": "18cfadbfebde9cb4a30c02bbf20303ad46c526b85c28b563c94eebd79395bf3d",
+    "data/growth_experiment.py": "5d9494d8fdeecb2d03e1747092d52f10b5b31c629ced28a3a95bad4e35d832eb",
+    "app.py": "cc8098b14fb281194ca5383ac6bf57cf474b15ec74ba9e2b9968408d1c15e4a1",
+    "scripts/run_growth_experiment.py": "df82f905ec5ed41252a612659ed3b45a017ac6b0b0513a4cf5ea4e4900d8ca85"
+  },
+  "verification": "143 root tests passed; real-cache headless AAPL app rendered both targets; unchanged reruns retained exactly two initial ledger records"
+}
